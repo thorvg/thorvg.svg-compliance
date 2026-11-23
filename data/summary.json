@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-16T02:32:30.092609+00:00",
+  "generated_at": "2026-11-23T02:32:16.850371+00:00",
   "thorvg": {
-    "commit": "2f03fd4bcddc84604db4640d9bf43989af78b0e4",
-    "version": "2f03fd4b",
+    "commit": "2cbf025e61dc9f4de76490149a7c04e9f496a52c",
+    "version": "2cbf025e",
     "dirty": false,
-    "commit_url": "https://github.com/thorvg/thorvg/commit/2f03fd4bcddc84604db4640d9bf43989af78b0e4",
+    "commit_url": "https://github.com/thorvg/thorvg/commit/2cbf025e61dc9f4de76490149a7c04e9f496a52c",
     "cli_tools_commit": "870e337e334b0737c3e546dabb5d074c96e7f589"
   },
   "comparison": {
@@ -18,8 +18,8 @@
       "track": "conformance",
       "spec": "SVG 2",
       "total": 251,
-      "pass": 110,
-      "fail": 141,
+      "pass": 109,
+      "fail": 142,
       "skip": 0,
       "index": "CORPORA.md",
       "revision": "987a2d0c1a45f1a193f1f05d9508c4efc307c3bf"
