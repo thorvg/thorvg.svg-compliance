@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-07T02:33:01.798270+00:00",
+  "generated_at": "2026-12-14T02:36:37.174893+00:00",
   "thorvg": {
-    "commit": "e67218ad43a6de7441b8e572186766c56a387e94",
-    "version": "e67218ad",
+    "commit": "57a11901c3fdfc2764648e25829f893e1c4c2b6a",
+    "version": "57a11901",
     "dirty": false,
-    "commit_url": "https://github.com/thorvg/thorvg/commit/e67218ad43a6de7441b8e572186766c56a387e94",
-    "cli_tools_commit": "870e337e334b0737c3e546dabb5d074c96e7f589"
+    "commit_url": "https://github.com/thorvg/thorvg/commit/57a11901c3fdfc2764648e25829f893e1c4c2b6a",
+    "cli_tools_commit": "6052a914c7cd5841858c49b17be77601dec8678b"
   },
   "comparison": {
     "blur_radius": 0.6,
@@ -18,8 +18,8 @@
       "track": "conformance",
       "spec": "SVG 2",
       "total": 251,
-      "pass": 109,
-      "fail": 142,
+      "pass": 0,
+      "fail": 251,
       "skip": 0,
       "index": "CORPORA.md",
       "revision": "987a2d0c1a45f1a193f1f05d9508c4efc307c3bf"
@@ -30,8 +30,8 @@
       "track": "advisory",
       "spec": "SVG Tiny 1.2",
       "total": 207,
-      "pass": 46,
-      "fail": 157,
+      "pass": 0,
+      "fail": 203,
       "skip": 4,
       "index": "CORPORA.md",
       "revision": "2008-09-12 archive (sha256: 2203d6f44178)"
@@ -42,8 +42,8 @@
       "track": "diagnostic",
       "spec": "Static SVG",
       "total": 1679,
-      "pass": 686,
-      "fail": 990,
+      "pass": 0,
+      "fail": 1676,
       "skip": 3,
       "index": "CORPORA.md",
       "revision": "d8e064337faf01bc5a9579187a56dbdbe3eacc72"
