@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-21T02:30:16.833996+00:00",
+  "generated_at": "2026-12-28T02:30:22.283945+00:00",
   "thorvg": {
-    "commit": "952dc3bd3a17d7080e61ea513b1eff23657c4236",
-    "version": "952dc3bd",
+    "commit": "e035986caf7ea9a792f5d65ab947aaa648e50d63",
+    "version": "e035986c",
     "dirty": false,
-    "commit_url": "https://github.com/thorvg/thorvg/commit/952dc3bd3a17d7080e61ea513b1eff23657c4236",
+    "commit_url": "https://github.com/thorvg/thorvg/commit/e035986caf7ea9a792f5d65ab947aaa648e50d63",
     "cli_tools_commit": "6052a914c7cd5841858c49b17be77601dec8678b"
   },
   "comparison": {
