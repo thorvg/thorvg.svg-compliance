@@ -15,7 +15,7 @@ import subprocess
 import sys
 import tarfile
 import urllib.request
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -26,6 +26,8 @@ from PIL import Image, ImageChops, ImageFilter, ImageStat
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".cache"
 CONFIG = json.loads((ROOT / "config/suites.json").read_text())
+FEATURES = json.loads((ROOT / "config/features.json").read_text())
+CATEGORIES = ("filters", "masking", "paint-servers", "painting", "shapes", "structure", "text")
 W3C_DYNAMIC = re.compile(
     r"<(?:animate|animateColor|animateMotion|animateTransform|set|discard|mpath|"
     r"script|handler|listener|audio|video|animation)\b",
@@ -76,11 +78,11 @@ def ensure_git_repo(name, url, ref, sparse=None, offline=False):
         if offline:
             raise RuntimeError(f"Missing offline cache: {destination}")
         run(["git", "clone", "--filter=blob:none", "--no-checkout", url, destination])
+    if sparse:
+        run(["git", "-C", destination, "sparse-checkout", "set", *sparse])
     if not offline:
         run(["git", "-C", destination, "fetch", "--depth=1", "origin", ref])
         run(["git", "-C", destination, "checkout", "--detach", "FETCH_HEAD"])
-    if sparse:
-        run(["git", "-C", destination, "sparse-checkout", "set", *sparse])
     return destination
 
 
@@ -128,7 +130,9 @@ def copy_tree(source, destination):
 
 
 def read_svg(path):
-    return path.read_text(encoding="utf-8", errors="ignore")
+    raw = path.read_bytes()
+    encoding = "utf-16" if raw.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8"
+    return raw.decode(encoding, errors="ignore")
 
 
 def without_w3c_revision(svg):
@@ -150,14 +154,30 @@ def title(text, fallback):
     return html.unescape(" ".join(value.split())) or fallback
 
 
+def w3c_title(text, fallback):
+    # Tiny titles contain RCS filenames. The description names the actual assertion.
+    case = re.search(r"<SVGTestCase\b[^>]*>", text)
+    if case:
+        for key, _, value in ATTRIBUTE.findall(case.group()):
+            if key == "desc" and value.strip():
+                return html.unescape(" ".join(value.split()))
+    return title(text, fallback)
+
+
 def image_size(path):
     with Image.open(path) as image:
         return image.size
 
 
-def feature_path(path):
-    parts = [part for part in path.parent.parts if part not in {"reftests", "reference", "support"}]
-    return "/".join(parts[:2]) if parts else "root"
+def primary_feature(suite, relative):
+    key = f"{suite}/{relative.as_posix()}"
+    # resvg already organizes cases by category/feature. Explicit mappings take precedence.
+    feature = FEATURES.get(key)
+    if feature is None and suite == "resvg-test-suite":
+        feature = "/".join(relative.parent.parts[:2])
+    if not feature or feature.count("/") != 1 or feature.split("/")[0] not in CATEGORIES or feature.endswith("/"):
+        raise ValueError(f"Missing or invalid primary feature for {key}")
+    return feature
 
 
 def wpt_pairs(root):
@@ -190,7 +210,7 @@ def base_record(suite, relative, source, source_url, title_text, source_elements
         "suite": suite["id"], "suite_name": suite["name"], "track": suite["track"],
         "spec": suite["spec"], "test": relative.as_posix(), "title": title_text,
         "elements": source_elements, "resolution": list(resolution), "upstream": source_url,
-        "source": source, "_key": key,
+        "source": source, "_key": key, "feature": primary_feature(suite["id"], relative),
     }
 
 
@@ -218,7 +238,6 @@ def prepare_corpora(suites, sources):
             title(text, relative.stem), elements(text), image_size(reference),
         )
         record.update({
-            "feature": feature_path(relative),
             "reference_image": f"corpora/{suite['id']}/reference/{relative.with_suffix('.png').as_posix()}",
             "_source_path": target / "svg" / relative,
             "_reference_path": target / "reference" / relative.with_suffix(".png"),
@@ -245,7 +264,6 @@ def prepare_corpora(suites, sources):
             title(text, relative.stem), elements(text), tuple(suite["resolution"]),
         )
         record.update({
-            "feature": feature_path(relative),
             "reference_source": f"corpora/{suite['id']}/svg/{reference_relative.as_posix()}",
             "reference_image": f"assets/reference/{suite['id']}/{relative.with_suffix('.png').as_posix()}",
             "_source_path": target / "svg" / relative,
@@ -272,12 +290,10 @@ def prepare_corpora(suites, sources):
         source_elements = elements(read_svg(target / "svg" / relative))
         record = base_record(
             suite, relative, f"corpora/{suite['id']}/svg/{relative.as_posix()}",
-            f"{suite['source_url']}svg/{relative.as_posix()}", title(text, relative.stem),
+            f"{suite['source_url']}svg/{relative.as_posix()}", w3c_title(text, relative.stem),
             source_elements, image_size(reference),
         )
-        bits = relative.stem.split("-")
         record.update({
-            "feature": "-".join(bits[:2]),
             "reference_image": f"corpora/{suite['id']}/reference/{relative.with_suffix('.png').as_posix()}",
             "_source_path": target / "svg" / relative,
             "_reference_path": target / "reference" / relative.with_suffix(".png"),
@@ -335,9 +351,12 @@ def build_thorvg(source, cli_tools=None):
     if marker.exists() and marker.read_text() != str(source.resolve()):
         shutil.rmtree(build)
     reconfigure = ["--reconfigure"] if (build / "meson-private/coredata.dat").exists() else []
-    options = ["-Dloaders=svg,ttf,otf", "-Dextra="]
+    options = ["-Dloaders=svg,ttf,otf,png,jpg", "-Dextra="]
     if cli_tools is None:
         options.append("-Dtools=svg2png")
+    else:
+        # Standalone svg2png uses ThorVG's PNG saver, which is disabled by default.
+        options.append("-Dsavers=png")
     run(["meson", "setup", *reconfigure, build, source, *options])
     marker.write_text(str(source.resolve()))
     run(["meson", "compile", "-C", build, *(["tvg-svg2png"] if cli_tools is None else [])])
@@ -346,8 +365,10 @@ def build_thorvg(source, cli_tools=None):
         build = CACHE / "cli-tools-build"
         reconfigure = ["--reconfigure", "--clearcache"] if (build / "meson-private/coredata.dat").exists() else []
         run(["meson", "setup", *reconfigure, build, cli_tools, "-Dtools=svg2png",
-             f"--pkg-config-path={pkg_config_path}", "--wrap-mode=nofallback"])
+             f"--pkg-config-path={pkg_config_path}", "--wrap-mode=nofallback",
+             f"--prefix={CACHE / 'cli-install'}"])
         run(["meson", "compile", "-C", build, "tvg-svg2png"])
+        run(["meson", "install", "-C", build, "--no-rebuild"])
     tools = list(build.rglob("tvg-svg2png.exe" if os.name == "nt" else "tvg-svg2png"))
     if not tools:
         raise RuntimeError("Meson did not produce tvg-svg2png")
@@ -434,6 +455,21 @@ def render_requests(requests, tool, environment):
     return errors
 
 
+def check_converter(tool):
+    # A missing PNG saver used to publish thousands of bogus failures.
+    source = CACHE / "probe.svg"
+    output = CACHE / "probe.png"
+    output.unlink(missing_ok=True)
+    source.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8">'
+                      '<rect width="8" height="8" fill="red"/></svg>')
+    result = run([tool, source, "-r", "8x8", "-b", "ffffff"], check=False)
+    if result.returncode or not output.is_file() or "Couldn't load the default font" in result.stdout:
+        raise RuntimeError(f"Check the PNG saver and default font: {result.stdout.strip()}")
+    with Image.open(output) as image:
+        if image.size != (8, 8) or image.convert("RGB").getpixel((4, 4)) != (255, 0, 0):
+            raise RuntimeError("Converter failed the red rectangle check")
+
+
 def white_rgb(path):
     rgba = Image.open(path).convert("RGBA")
     result = Image.new("RGB", rgba.size, "white")
@@ -516,6 +552,8 @@ def finalize(records, suites, corpora, tool):
             status, issue = "FAIL", "render-error"
             rendered_url = "assets/render-error.png" if not record["_rendered_path"].exists() else f"assets/rendered/{record['suite']}/{record['_key']}.png"
             diff_url = "assets/render-error.png"
+            if reference_error:
+                record["reference_image"] = "assets/render-error.png"
         else:
             status, issue, reason = visual_status, ("none" if visual_status == "PASS" else "visual-mismatch"), ("visual-match" if visual_status == "PASS" else "visual-diff")
             rendered_url = f"assets/rendered/{record['suite']}/{record['_key']}.png"
@@ -531,6 +569,29 @@ def finalize(records, suites, corpora, tool):
         })
         public.append(item)
     return assets, public
+
+
+def counts(rows):
+    statuses = Counter(row["status"] for row in rows)
+    passed, failed = statuses["PASS"], statuses["FAIL"]
+    return {"total": len(rows), "pass": passed, "fail": failed, "skip": statuses["SKIP"],
+            "pass_rate": passed / (passed + failed) if passed + failed else None}
+
+
+def categories(rows):
+    groups = defaultdict(list)
+    features = defaultdict(list)
+    for row in rows:
+        feature = row["feature"]
+        groups[feature.split("/")[0]].append(row)
+        features[feature].append(row)
+    return [
+        {"id": category, **counts(groups[category]), "features": [
+            {"id": feature, **counts(features[feature])}
+            for feature in sorted(features) if feature.startswith(category + "/")
+        ]}
+        for category in CATEGORIES if category in groups
+    ]
 
 
 def write_data(records, suites, metadata, thorvg):
@@ -549,11 +610,13 @@ def write_data(records, suites, metadata, thorvg):
     metadata_by_id = {item["id"]: item for item in metadata}
     for suite in suites.values():
         selected = [row for row in records if row["suite"] == suite["id"]]
-        statuses = Counter(row["status"] for row in selected)
+        evaluated = [row for row in selected if row["status"] != "SKIP"]
+        if not selected or (evaluated and all(row["issue_type"] == "render-error" for row in evaluated)):
+            raise RuntimeError(f"No comparable images for {suite['id']}, keeping the previous report")
         summaries.append({
             "id": suite["id"], "name": suite["name"], "track": suite["track"], "spec": suite["spec"],
-            "total": len(selected), "pass": statuses["PASS"], "fail": statuses["FAIL"],
-            "skip": statuses["SKIP"],
+            **counts(selected), "categories": categories(selected),
+            "oracle": suite["oracle"],
             "index": metadata_by_id[suite["id"]]["index"],
             "revision": metadata_by_id[suite["id"]]["revision"],
         })
@@ -563,6 +626,11 @@ def write_data(records, suites, metadata, thorvg):
         "comparison": CONFIG["comparison"], "suites": summaries,
     }
     (data / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    analysis = json.loads((ROOT / "data/analysis.json").read_text())
+    for row in records:
+        if row["status"] == "PASS":
+            analysis.pop(f"{row['suite']}/{row['test']}", None)
+    (data / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
     return data, summary
 
 
@@ -614,6 +682,7 @@ def main():
     args = parse_args()
     CACHE.mkdir(exist_ok=True)
     tool, thorvg = prepare_renderer(args)
+    check_converter(tool)
     suites = {suite["id"]: suite for suite in CONFIG["suites"]}
     sources = {
         "resvg-test-suite": ensure_git_repo("resvg-test-suite", suites["resvg-test-suite"]["source_url"], suites["resvg-test-suite"]["source_ref"], offline=args.offline),

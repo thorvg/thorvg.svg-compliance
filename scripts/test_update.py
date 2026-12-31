@@ -12,6 +12,8 @@ from unittest.mock import patch
 
 from PIL import Image
 
+from scripts import analysis
+
 
 SPEC = importlib.util.spec_from_file_location("update", Path(__file__).with_name("update.py"))
 update = importlib.util.module_from_spec(SPEC)
@@ -59,7 +61,7 @@ class UpdateTest(unittest.TestCase):
                 }},
             }))
             record = {
-                "suite": suite["id"], "test": "test.svg", "_key": "test", "resolution": [10, 10], "elements": [],
+                "suite": suite["id"], "test": "test.svg", "feature": "shapes/rect", "_key": "test", "resolution": [10, 10], "elements": [],
                 "_source_path": source, "_reference_svg": root / "ref.svg",
             }
 
@@ -72,6 +74,8 @@ class UpdateTest(unittest.TestCase):
                 return {}
 
             with patch.object(update, "ROOT", root), patch.object(update, "CACHE", root / "cache"):
+                (root / "data").mkdir()
+                (root / "data/analysis.json").write_text("{}")
                 update.apply_baselines([record], metadata)
                 with patch.object(update, "render_requests", render):
                     _, results = update.finalize([record], {suite["id"]: suite}, root, None)
@@ -152,7 +156,10 @@ class UpdateTest(unittest.TestCase):
                 setup = run.call_args_list[2].args[0]
                 self.assertIn(f"--pkg-config-path={library_build / 'meson-uninstalled'}", setup)
                 self.assertIn("--clearcache", setup)
-                run.assert_called_with(["meson", "compile", "-C", cli_build, "tvg-svg2png"])
+                self.assertIn("-Dsavers=png", run.call_args_list[0].args[0])
+                self.assertIn(f"--prefix={root / 'cli-install'}", setup)
+                run.assert_any_call(["meson", "compile", "-C", cli_build, "tvg-svg2png"])
+                run.assert_called_with(["meson", "install", "-C", cli_build, "--no-rebuild"])
 
     def test_wpt_static_svg_pair(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -175,6 +182,61 @@ class UpdateTest(unittest.TestCase):
             self.assertEqual(metrics["mae"], 0)
             self.assertTrue(diff.exists())
 
+    def test_converter_cannot_reuse_stale_png(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(update, "CACHE", Path(directory)):
+            Image.new("RGB", (8, 8), "red").save(update.CACHE / "probe.png")
+            with patch.object(update, "run", return_value=SimpleNamespace(returncode=0, stdout="")):
+                with self.assertRaisesRegex(RuntimeError, "PNG saver"):
+                    update.check_converter("broken")
+
+    def test_feature_mapping_and_totals(self):
+        rows = json.loads((update.ROOT / "data/results.json").read_text())
+        keys = set()
+        for row in rows:
+            feature = update.primary_feature(row["suite"], Path(row["test"]))
+            self.assertEqual(row["feature"], feature)
+            keys.add(f"{row['suite']}/{row['test']}")
+        self.assertEqual(len(keys), len(rows))
+        self.assertFalse(update.FEATURES.keys() - keys)
+        with self.assertRaisesRegex(ValueError, "primary feature"):
+            update.primary_feature("wpt-svg2-reftests", Path("unknown.svg"))
+        for suite in json.loads((update.ROOT / "data/summary.json").read_text())["suites"]:
+            selected = [r for r in rows if r["suite"] == suite["id"]]
+            self.assertEqual(update.categories(selected), suite["categories"])
+            for field in ("total", "pass", "fail", "skip"):
+                self.assertEqual(suite[field], sum(c[field] for c in suite["categories"]))
+                for group in suite["categories"]:
+                    self.assertEqual(group[field], sum(f[field] for f in group["features"]))
+        self.assertIsNone(update.counts([{"status": "SKIP"}])["pass_rate"])
+        self.assertEqual(update.counts([{"status": s} for s in ("PASS", "FAIL", "SKIP")])["pass_rate"], .5)
+
+    def test_review_lifecycle(self):
+        suite = update.CONFIG["suites"][0]
+        sid = suite["id"]
+        key = sid + "/x.svg"
+        review = {"cause": "SVG Loader", "note": "Check the linked paint."}
+        saved = analysis.apply_reviews({key}, {}, {key: review}, "abc")
+        for batch in ({"unknown": review}, {key: dict(review, cause="typo")}, {key: dict(review, note=" ")}):
+            with self.assertRaises(ValueError):
+                analysis.apply_reviews({key}, saved, batch, "def")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = root / "data"
+            data.mkdir()
+            (data / "analysis.json").write_text(json.dumps(saved))
+            row = {"suite": sid, "test": "x.svg", "feature": "painting/fill", "elements": []}
+            meta = [{"id": sid, "index": "", "revision": "abc"}]
+            with patch.object(update, "ROOT", root), patch.object(update, "CACHE", root):
+                with self.assertRaisesRegex(RuntimeError, "No comparable images"):
+                    update.write_data([dict(row, status="FAIL", issue_type="render-error")], {sid: suite}, meta, {})
+                for status in ("FAIL", "SKIP", "PASS", "FAIL"):
+                    issue = {"FAIL": "visual-mismatch", "SKIP": "unsuitable-baseline", "PASS": "none"}[status]
+                    new, _ = update.write_data([dict(row, status=status, issue_type=issue)], {sid: suite}, meta, {})
+                    update.replace_directory(new, data)
+                    if status == "PASS":
+                        saved = {}
+                    self.assertEqual(json.loads((data / "analysis.json").read_text()), saved)
+
     def test_result_classification(self):
         suite = next(suite for suite in update.CONFIG["suites"] if suite["id"] == "resvg-test-suite")
         cases = [
@@ -189,7 +251,7 @@ class UpdateTest(unittest.TestCase):
             reference = root / "reference.png"
             Image.new("RGB", (10, 10), "white").save(reference)
             records = [{
-                "suite": suite["id"], "test": f"{name}.svg", "elements": [element],
+                "suite": suite["id"], "test": f"{name}.svg", "elements": [element], "feature": {"feFlood": "filters/feFlood", "marker": "painting/marker"}.get(element, f"text/{element}"),
                 "resolution": [10, 10], "_key": name, "_source_path": root / f"{name}.svg",
                 "_reference_path": reference,
             } for name, element, *_ in cases]

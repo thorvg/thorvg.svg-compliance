@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-28T02:30:22.283945+00:00",
+  "generated_at": "2026-12-31T05:30:39.490416+00:00",
   "thorvg": {
-    "commit": "e035986caf7ea9a792f5d65ab947aaa648e50d63",
-    "version": "e035986c",
+    "commit": "75f0860b9299a958b0e85821d0461593f7f37496",
+    "version": "75f0860b9",
     "dirty": false,
-    "commit_url": "https://github.com/thorvg/thorvg/commit/e035986caf7ea9a792f5d65ab947aaa648e50d63",
+    "commit_url": "https://github.com/thorvg/thorvg/commit/75f0860b9299a958b0e85821d0461593f7f37496",
     "cli_tools_commit": "6052a914c7cd5841858c49b17be77601dec8678b"
   },
   "comparison": {
@@ -18,9 +18,449 @@
       "track": "conformance",
       "spec": "SVG 2",
       "total": 251,
-      "pass": 0,
-      "fail": 251,
+      "pass": 104,
+      "fail": 147,
       "skip": 0,
+      "pass_rate": 0.41434262948207173,
+      "categories": [
+        {
+          "id": "masking",
+          "total": 1,
+          "pass": 1,
+          "fail": 0,
+          "skip": 0,
+          "pass_rate": 1.0,
+          "features": [
+            {
+              "id": "masking/clipPath",
+              "total": 1,
+              "pass": 1,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            }
+          ]
+        },
+        {
+          "id": "paint-servers",
+          "total": 26,
+          "pass": 16,
+          "fail": 10,
+          "skip": 0,
+          "pass_rate": 0.6153846153846154,
+          "features": [
+            {
+              "id": "paint-servers/fallback",
+              "total": 9,
+              "pass": 7,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.7777777777777778
+            },
+            {
+              "id": "paint-servers/gradient",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "paint-servers/linearGradient",
+              "total": 5,
+              "pass": 3,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.6
+            },
+            {
+              "id": "paint-servers/pattern",
+              "total": 8,
+              "pass": 4,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.5
+            },
+            {
+              "id": "paint-servers/radialGradient",
+              "total": 3,
+              "pass": 2,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.6666666666666666
+            }
+          ]
+        },
+        {
+          "id": "painting",
+          "total": 44,
+          "pass": 16,
+          "fail": 28,
+          "skip": 0,
+          "pass_rate": 0.36363636363636365,
+          "features": [
+            {
+              "id": "painting/color-interpolation",
+              "total": 1,
+              "pass": 1,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "painting/context",
+              "total": 7,
+              "pass": 1,
+              "fail": 6,
+              "skip": 0,
+              "pass_rate": 0.14285714285714285
+            },
+            {
+              "id": "painting/currentColor",
+              "total": 3,
+              "pass": 0,
+              "fail": 3,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "painting/marker",
+              "total": 24,
+              "pass": 10,
+              "fail": 14,
+              "skip": 0,
+              "pass_rate": 0.4166666666666667
+            },
+            {
+              "id": "painting/mix-blend-mode",
+              "total": 2,
+              "pass": 0,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "painting/paint-order",
+              "total": 4,
+              "pass": 4,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "painting/stroke",
+              "total": 2,
+              "pass": 0,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "painting/z-index",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            }
+          ]
+        },
+        {
+          "id": "shapes",
+          "total": 58,
+          "pass": 14,
+          "fail": 44,
+          "skip": 0,
+          "pass_rate": 0.2413793103448276,
+          "features": [
+            {
+              "id": "shapes/basic",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "shapes/bearing",
+              "total": 3,
+              "pass": 2,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.6666666666666666
+            },
+            {
+              "id": "shapes/circle",
+              "total": 6,
+              "pass": 2,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.3333333333333333
+            },
+            {
+              "id": "shapes/d",
+              "total": 3,
+              "pass": 0,
+              "fail": 3,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "shapes/ellipse",
+              "total": 16,
+              "pass": 3,
+              "fail": 13,
+              "skip": 0,
+              "pass_rate": 0.1875
+            },
+            {
+              "id": "shapes/path",
+              "total": 1,
+              "pass": 1,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "shapes/pathLength",
+              "total": 17,
+              "pass": 5,
+              "fail": 12,
+              "skip": 0,
+              "pass_rate": 0.29411764705882354
+            },
+            {
+              "id": "shapes/percentage",
+              "total": 2,
+              "pass": 1,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.5
+            },
+            {
+              "id": "shapes/rect",
+              "total": 9,
+              "pass": 0,
+              "fail": 9,
+              "skip": 0,
+              "pass_rate": 0.0
+            }
+          ]
+        },
+        {
+          "id": "structure",
+          "total": 73,
+          "pass": 42,
+          "fail": 31,
+          "skip": 0,
+          "pass_rate": 0.5753424657534246,
+          "features": [
+            {
+              "id": "structure/image",
+              "total": 7,
+              "pass": 3,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.42857142857142855
+            },
+            {
+              "id": "structure/nested-svg",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "structure/references",
+              "total": 6,
+              "pass": 2,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.3333333333333333
+            },
+            {
+              "id": "structure/requiredExtensions",
+              "total": 2,
+              "pass": 0,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "structure/sizing",
+              "total": 18,
+              "pass": 16,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.8888888888888888
+            },
+            {
+              "id": "structure/style",
+              "total": 4,
+              "pass": 2,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.5
+            },
+            {
+              "id": "structure/symbol",
+              "total": 2,
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "structure/transform",
+              "total": 6,
+              "pass": 4,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.6666666666666666
+            },
+            {
+              "id": "structure/transform-box",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "structure/transform-origin",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "structure/use",
+              "total": 19,
+              "pass": 9,
+              "fail": 10,
+              "skip": 0,
+              "pass_rate": 0.47368421052631576
+            },
+            {
+              "id": "structure/viewBox",
+              "total": 6,
+              "pass": 4,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.6666666666666666
+            }
+          ]
+        },
+        {
+          "id": "text",
+          "total": 49,
+          "pass": 15,
+          "fail": 34,
+          "skip": 0,
+          "pass_rate": 0.30612244897959184,
+          "features": [
+            {
+              "id": "text/dominant-baseline",
+              "total": 4,
+              "pass": 1,
+              "fail": 3,
+              "skip": 0,
+              "pass_rate": 0.25
+            },
+            {
+              "id": "text/font-size-adjust",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/inline-size",
+              "total": 8,
+              "pass": 0,
+              "fail": 8,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/lengthAdjust",
+              "total": 3,
+              "pass": 1,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.3333333333333333
+            },
+            {
+              "id": "text/multiline",
+              "total": 3,
+              "pass": 0,
+              "fail": 3,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/shape-inside",
+              "total": 4,
+              "pass": 0,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/text",
+              "total": 5,
+              "pass": 4,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.8
+            },
+            {
+              "id": "text/textLength",
+              "total": 3,
+              "pass": 2,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.6666666666666666
+            },
+            {
+              "id": "text/textPath",
+              "total": 14,
+              "pass": 7,
+              "fail": 7,
+              "skip": 0,
+              "pass_rate": 0.5
+            },
+            {
+              "id": "text/tspan",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/unicode-bidi",
+              "total": 2,
+              "pass": 0,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/white-space",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            }
+          ]
+        }
+      ],
+      "oracle": "ThorVG-rendered WPT reference SVG",
       "index": "CORPORA.md",
       "revision": "987a2d0c1a45f1a193f1f05d9508c4efc307c3bf"
     },
@@ -30,9 +470,415 @@
       "track": "advisory",
       "spec": "SVG Tiny 1.2",
       "total": 207,
-      "pass": 0,
-      "fail": 203,
+      "pass": 50,
+      "fail": 153,
       "skip": 4,
+      "pass_rate": 0.24630541871921183,
+      "categories": [
+        {
+          "id": "paint-servers",
+          "total": 16,
+          "pass": 5,
+          "fail": 11,
+          "skip": 0,
+          "pass_rate": 0.3125,
+          "features": [
+            {
+              "id": "paint-servers/gradient",
+              "total": 3,
+              "pass": 1,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.3333333333333333
+            },
+            {
+              "id": "paint-servers/linearGradient",
+              "total": 10,
+              "pass": 4,
+              "fail": 6,
+              "skip": 0,
+              "pass_rate": 0.4
+            },
+            {
+              "id": "paint-servers/radialGradient",
+              "total": 2,
+              "pass": 0,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "paint-servers/solidColor",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            }
+          ]
+        },
+        {
+          "id": "painting",
+          "total": 30,
+          "pass": 12,
+          "fail": 18,
+          "skip": 0,
+          "pass_rate": 0.4,
+          "features": [
+            {
+              "id": "painting/color",
+              "total": 5,
+              "pass": 3,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.6
+            },
+            {
+              "id": "painting/fill",
+              "total": 5,
+              "pass": 1,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.2
+            },
+            {
+              "id": "painting/rendering",
+              "total": 6,
+              "pass": 1,
+              "fail": 5,
+              "skip": 0,
+              "pass_rate": 0.16666666666666666
+            },
+            {
+              "id": "painting/stroke",
+              "total": 11,
+              "pass": 5,
+              "fail": 6,
+              "skip": 0,
+              "pass_rate": 0.45454545454545453
+            },
+            {
+              "id": "painting/viewport-fill",
+              "total": 3,
+              "pass": 2,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.6666666666666666
+            }
+          ]
+        },
+        {
+          "id": "shapes",
+          "total": 29,
+          "pass": 7,
+          "fail": 22,
+          "skip": 0,
+          "pass_rate": 0.2413793103448276,
+          "features": [
+            {
+              "id": "shapes/circle",
+              "total": 3,
+              "pass": 1,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.3333333333333333
+            },
+            {
+              "id": "shapes/ellipse",
+              "total": 3,
+              "pass": 2,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.6666666666666666
+            },
+            {
+              "id": "shapes/intro",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "shapes/line",
+              "total": 2,
+              "pass": 1,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.5
+            },
+            {
+              "id": "shapes/path",
+              "total": 13,
+              "pass": 0,
+              "fail": 13,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "shapes/polygon",
+              "total": 2,
+              "pass": 0,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "shapes/polyline",
+              "total": 2,
+              "pass": 0,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "shapes/rect",
+              "total": 3,
+              "pass": 3,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            }
+          ]
+        },
+        {
+          "id": "structure",
+          "total": 86,
+          "pass": 26,
+          "fail": 56,
+          "skip": 4,
+          "pass_rate": 0.3170731707317073,
+          "features": [
+            {
+              "id": "structure/a",
+              "total": 3,
+              "pass": 2,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.6666666666666666
+            },
+            {
+              "id": "structure/compatibility",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "structure/coordinates",
+              "total": 1,
+              "pass": 1,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "structure/defs",
+              "total": 2,
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "structure/focus",
+              "total": 1,
+              "pass": 0,
+              "fail": 0,
+              "skip": 1,
+              "pass_rate": null
+            },
+            {
+              "id": "structure/g",
+              "total": 4,
+              "pass": 1,
+              "fail": 3,
+              "skip": 0,
+              "pass_rate": 0.25
+            },
+            {
+              "id": "structure/image",
+              "total": 17,
+              "pass": 7,
+              "fail": 9,
+              "skip": 1,
+              "pass_rate": 0.4375
+            },
+            {
+              "id": "structure/metadata",
+              "total": 1,
+              "pass": 1,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "structure/progressive-rendering",
+              "total": 4,
+              "pass": 0,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "structure/references",
+              "total": 7,
+              "pass": 2,
+              "fail": 3,
+              "skip": 2,
+              "pass_rate": 0.4
+            },
+            {
+              "id": "structure/style",
+              "total": 2,
+              "pass": 1,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.5
+            },
+            {
+              "id": "structure/svg",
+              "total": 7,
+              "pass": 3,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.42857142857142855
+            },
+            {
+              "id": "structure/switch",
+              "total": 7,
+              "pass": 2,
+              "fail": 5,
+              "skip": 0,
+              "pass_rate": 0.2857142857142857
+            },
+            {
+              "id": "structure/transform",
+              "total": 10,
+              "pass": 1,
+              "fail": 9,
+              "skip": 0,
+              "pass_rate": 0.1
+            },
+            {
+              "id": "structure/units",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "structure/use",
+              "total": 14,
+              "pass": 3,
+              "fail": 11,
+              "skip": 0,
+              "pass_rate": 0.21428571428571427
+            },
+            {
+              "id": "structure/viewBox",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "structure/zoomAndPan",
+              "total": 3,
+              "pass": 0,
+              "fail": 3,
+              "skip": 0,
+              "pass_rate": 0.0
+            }
+          ]
+        },
+        {
+          "id": "text",
+          "total": 46,
+          "pass": 0,
+          "fail": 46,
+          "skip": 0,
+          "pass_rate": 0.0,
+          "features": [
+            {
+              "id": "text/font",
+              "total": 5,
+              "pass": 0,
+              "fail": 5,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/glyph",
+              "total": 6,
+              "pass": 0,
+              "fail": 6,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/kerning",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/selection",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/svg-font",
+              "total": 6,
+              "pass": 0,
+              "fail": 6,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/text",
+              "total": 10,
+              "pass": 0,
+              "fail": 10,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/text-anchor",
+              "total": 5,
+              "pass": 0,
+              "fail": 5,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/textArea",
+              "total": 10,
+              "pass": 0,
+              "fail": 10,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/white-space",
+              "total": 2,
+              "pass": 0,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.0
+            }
+          ]
+        }
+      ],
+      "oracle": "Chrome/Skia PNG after removing Revision text from the SVG",
       "index": "CORPORA.md",
       "revision": "2008-09-12 archive (sha256: 2203d6f44178)"
     },
@@ -42,9 +888,971 @@
       "track": "diagnostic",
       "spec": "Static SVG",
       "total": 1679,
-      "pass": 0,
-      "fail": 1676,
+      "pass": 695,
+      "fail": 981,
       "skip": 3,
+      "pass_rate": 0.4146778042959427,
+      "categories": [
+        {
+          "id": "filters",
+          "total": 397,
+          "pass": 117,
+          "fail": 278,
+          "skip": 2,
+          "pass_rate": 0.29620253164556964,
+          "features": [
+            {
+              "id": "filters/enable-background",
+              "total": 21,
+              "pass": 19,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.9047619047619048
+            },
+            {
+              "id": "filters/feBlend",
+              "total": 10,
+              "pass": 1,
+              "fail": 9,
+              "skip": 0,
+              "pass_rate": 0.1
+            },
+            {
+              "id": "filters/feColorMatrix",
+              "total": 16,
+              "pass": 7,
+              "fail": 9,
+              "skip": 0,
+              "pass_rate": 0.4375
+            },
+            {
+              "id": "filters/feComponentTransfer",
+              "total": 22,
+              "pass": 9,
+              "fail": 13,
+              "skip": 0,
+              "pass_rate": 0.4090909090909091
+            },
+            {
+              "id": "filters/feComposite",
+              "total": 18,
+              "pass": 3,
+              "fail": 15,
+              "skip": 0,
+              "pass_rate": 0.16666666666666666
+            },
+            {
+              "id": "filters/feConvolveMatrix",
+              "total": 25,
+              "pass": 1,
+              "fail": 24,
+              "skip": 0,
+              "pass_rate": 0.04
+            },
+            {
+              "id": "filters/feDiffuseLighting",
+              "total": 22,
+              "pass": 0,
+              "fail": 22,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "filters/feDisplacementMap",
+              "total": 1,
+              "pass": 1,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "filters/feDistantLight",
+              "total": 4,
+              "pass": 0,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "filters/feDropShadow",
+              "total": 8,
+              "pass": 0,
+              "fail": 8,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "filters/feFlood",
+              "total": 8,
+              "pass": 0,
+              "fail": 8,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "filters/feGaussianBlur",
+              "total": 13,
+              "pass": 9,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.6923076923076923
+            },
+            {
+              "id": "filters/feImage",
+              "total": 27,
+              "pass": 0,
+              "fail": 25,
+              "skip": 2,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "filters/feMerge",
+              "total": 3,
+              "pass": 0,
+              "fail": 3,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "filters/feMorphology",
+              "total": 14,
+              "pass": 6,
+              "fail": 8,
+              "skip": 0,
+              "pass_rate": 0.42857142857142855
+            },
+            {
+              "id": "filters/feOffset",
+              "total": 9,
+              "pass": 2,
+              "fail": 7,
+              "skip": 0,
+              "pass_rate": 0.2222222222222222
+            },
+            {
+              "id": "filters/fePointLight",
+              "total": 4,
+              "pass": 0,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "filters/feSpecularLighting",
+              "total": 8,
+              "pass": 0,
+              "fail": 8,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "filters/feSpotLight",
+              "total": 12,
+              "pass": 0,
+              "fail": 12,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "filters/feTile",
+              "total": 7,
+              "pass": 0,
+              "fail": 7,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "filters/feTurbulence",
+              "total": 19,
+              "pass": 0,
+              "fail": 19,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "filters/filter",
+              "total": 55,
+              "pass": 35,
+              "fail": 20,
+              "skip": 0,
+              "pass_rate": 0.6363636363636364
+            },
+            {
+              "id": "filters/filter-functions",
+              "total": 43,
+              "pass": 17,
+              "fail": 26,
+              "skip": 0,
+              "pass_rate": 0.3953488372093023
+            },
+            {
+              "id": "filters/filter-region",
+              "total": 19,
+              "pass": 7,
+              "fail": 12,
+              "skip": 0,
+              "pass_rate": 0.3684210526315789
+            },
+            {
+              "id": "filters/flood-color",
+              "total": 7,
+              "pass": 0,
+              "fail": 7,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "filters/flood-opacity",
+              "total": 2,
+              "pass": 0,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.0
+            }
+          ]
+        },
+        {
+          "id": "masking",
+          "total": 93,
+          "pass": 52,
+          "fail": 41,
+          "skip": 0,
+          "pass_rate": 0.5591397849462365,
+          "features": [
+            {
+              "id": "masking/clip",
+              "total": 1,
+              "pass": 1,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "masking/clip-rule",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "masking/clipPath",
+              "total": 52,
+              "pass": 24,
+              "fail": 28,
+              "skip": 0,
+              "pass_rate": 0.46153846153846156
+            },
+            {
+              "id": "masking/mask",
+              "total": 39,
+              "pass": 27,
+              "fail": 12,
+              "skip": 0,
+              "pass_rate": 0.6923076923076923
+            }
+          ]
+        },
+        {
+          "id": "paint-servers",
+          "total": 149,
+          "pass": 119,
+          "fail": 30,
+          "skip": 0,
+          "pass_rate": 0.7986577181208053,
+          "features": [
+            {
+              "id": "paint-servers/linearGradient",
+              "total": 38,
+              "pass": 34,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.8947368421052632
+            },
+            {
+              "id": "paint-servers/pattern",
+              "total": 31,
+              "pass": 18,
+              "fail": 13,
+              "skip": 0,
+              "pass_rate": 0.5806451612903226
+            },
+            {
+              "id": "paint-servers/radialGradient",
+              "total": 45,
+              "pass": 36,
+              "fail": 9,
+              "skip": 0,
+              "pass_rate": 0.8
+            },
+            {
+              "id": "paint-servers/stop",
+              "total": 32,
+              "pass": 28,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.875
+            },
+            {
+              "id": "paint-servers/stop-color",
+              "total": 1,
+              "pass": 1,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "paint-servers/stop-opacity",
+              "total": 2,
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            }
+          ]
+        },
+        {
+          "id": "painting",
+          "total": 304,
+          "pass": 147,
+          "fail": 157,
+          "skip": 0,
+          "pass_rate": 0.48355263157894735,
+          "features": [
+            {
+              "id": "painting/color",
+              "total": 4,
+              "pass": 2,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.5
+            },
+            {
+              "id": "painting/context",
+              "total": 15,
+              "pass": 2,
+              "fail": 13,
+              "skip": 0,
+              "pass_rate": 0.13333333333333333
+            },
+            {
+              "id": "painting/display",
+              "total": 9,
+              "pass": 2,
+              "fail": 7,
+              "skip": 0,
+              "pass_rate": 0.2222222222222222
+            },
+            {
+              "id": "painting/fill",
+              "total": 60,
+              "pass": 40,
+              "fail": 20,
+              "skip": 0,
+              "pass_rate": 0.6666666666666666
+            },
+            {
+              "id": "painting/fill-opacity",
+              "total": 8,
+              "pass": 6,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.75
+            },
+            {
+              "id": "painting/fill-rule",
+              "total": 2,
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "painting/image-rendering",
+              "total": 3,
+              "pass": 2,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.6666666666666666
+            },
+            {
+              "id": "painting/isolation",
+              "total": 2,
+              "pass": 0,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "painting/marker",
+              "total": 63,
+              "pass": 15,
+              "fail": 48,
+              "skip": 0,
+              "pass_rate": 0.23809523809523808
+            },
+            {
+              "id": "painting/mix-blend-mode",
+              "total": 20,
+              "pass": 4,
+              "fail": 16,
+              "skip": 0,
+              "pass_rate": 0.2
+            },
+            {
+              "id": "painting/opacity",
+              "total": 9,
+              "pass": 8,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.8888888888888888
+            },
+            {
+              "id": "painting/overflow",
+              "total": 5,
+              "pass": 1,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.2
+            },
+            {
+              "id": "painting/paint-order",
+              "total": 14,
+              "pass": 0,
+              "fail": 14,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "painting/shape-rendering",
+              "total": 8,
+              "pass": 6,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.75
+            },
+            {
+              "id": "painting/stroke",
+              "total": 20,
+              "pass": 10,
+              "fail": 10,
+              "skip": 0,
+              "pass_rate": 0.5
+            },
+            {
+              "id": "painting/stroke-dasharray",
+              "total": 17,
+              "pass": 15,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.8823529411764706
+            },
+            {
+              "id": "painting/stroke-dashoffset",
+              "total": 6,
+              "pass": 5,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.8333333333333334
+            },
+            {
+              "id": "painting/stroke-linecap",
+              "total": 9,
+              "pass": 9,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "painting/stroke-linejoin",
+              "total": 5,
+              "pass": 5,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "painting/stroke-miterlimit",
+              "total": 5,
+              "pass": 3,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.6
+            },
+            {
+              "id": "painting/stroke-opacity",
+              "total": 8,
+              "pass": 6,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.75
+            },
+            {
+              "id": "painting/stroke-width",
+              "total": 5,
+              "pass": 4,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.8
+            },
+            {
+              "id": "painting/visibility",
+              "total": 7,
+              "pass": 0,
+              "fail": 7,
+              "skip": 0,
+              "pass_rate": 0.0
+            }
+          ]
+        },
+        {
+          "id": "shapes",
+          "total": 133,
+          "pass": 113,
+          "fail": 20,
+          "skip": 0,
+          "pass_rate": 0.849624060150376,
+          "features": [
+            {
+              "id": "shapes/circle",
+              "total": 6,
+              "pass": 6,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "shapes/ellipse",
+              "total": 12,
+              "pass": 12,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "shapes/line",
+              "total": 10,
+              "pass": 10,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "shapes/path",
+              "total": 57,
+              "pass": 56,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.9824561403508771
+            },
+            {
+              "id": "shapes/polygon",
+              "total": 5,
+              "pass": 4,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.8
+            },
+            {
+              "id": "shapes/polyline",
+              "total": 5,
+              "pass": 4,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.8
+            },
+            {
+              "id": "shapes/rect",
+              "total": 38,
+              "pass": 21,
+              "fail": 17,
+              "skip": 0,
+              "pass_rate": 0.5526315789473685
+            }
+          ]
+        },
+        {
+          "id": "structure",
+          "total": 247,
+          "pass": 134,
+          "fail": 112,
+          "skip": 1,
+          "pass_rate": 0.5447154471544715,
+          "features": [
+            {
+              "id": "structure/a",
+              "total": 5,
+              "pass": 1,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.2
+            },
+            {
+              "id": "structure/defs",
+              "total": 7,
+              "pass": 6,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.8571428571428571
+            },
+            {
+              "id": "structure/g",
+              "total": 2,
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "structure/image",
+              "total": 49,
+              "pass": 16,
+              "fail": 33,
+              "skip": 0,
+              "pass_rate": 0.32653061224489793
+            },
+            {
+              "id": "structure/nested-svg",
+              "total": 14,
+              "pass": 3,
+              "fail": 11,
+              "skip": 0,
+              "pass_rate": 0.21428571428571427
+            },
+            {
+              "id": "structure/preserveAspectRatio",
+              "total": 8,
+              "pass": 8,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "structure/style",
+              "total": 16,
+              "pass": 6,
+              "fail": 10,
+              "skip": 0,
+              "pass_rate": 0.375
+            },
+            {
+              "id": "structure/style-attribute",
+              "total": 4,
+              "pass": 2,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.5
+            },
+            {
+              "id": "structure/svg",
+              "total": 18,
+              "pass": 8,
+              "fail": 10,
+              "skip": 0,
+              "pass_rate": 0.4444444444444444
+            },
+            {
+              "id": "structure/switch",
+              "total": 13,
+              "pass": 1,
+              "fail": 12,
+              "skip": 0,
+              "pass_rate": 0.07692307692307693
+            },
+            {
+              "id": "structure/symbol",
+              "total": 16,
+              "pass": 16,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "structure/systemLanguage",
+              "total": 10,
+              "pass": 7,
+              "fail": 3,
+              "skip": 0,
+              "pass_rate": 0.7
+            },
+            {
+              "id": "structure/transform",
+              "total": 19,
+              "pass": 19,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            },
+            {
+              "id": "structure/transform-origin",
+              "total": 23,
+              "pass": 3,
+              "fail": 20,
+              "skip": 0,
+              "pass_rate": 0.13043478260869565
+            },
+            {
+              "id": "structure/use",
+              "total": 41,
+              "pass": 34,
+              "fail": 6,
+              "skip": 1,
+              "pass_rate": 0.85
+            },
+            {
+              "id": "structure/viewBox",
+              "total": 2,
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "pass_rate": 1.0
+            }
+          ]
+        },
+        {
+          "id": "text",
+          "total": 356,
+          "pass": 13,
+          "fail": 343,
+          "skip": 0,
+          "pass_rate": 0.03651685393258427,
+          "features": [
+            {
+              "id": "text/alignment-baseline",
+              "total": 19,
+              "pass": 0,
+              "fail": 19,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/baseline-shift",
+              "total": 22,
+              "pass": 0,
+              "fail": 22,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/direction",
+              "total": 2,
+              "pass": 0,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/dominant-baseline",
+              "total": 21,
+              "pass": 0,
+              "fail": 21,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/font",
+              "total": 2,
+              "pass": 1,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.5
+            },
+            {
+              "id": "text/font-family",
+              "total": 12,
+              "pass": 0,
+              "fail": 12,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/font-kerning",
+              "total": 3,
+              "pass": 0,
+              "fail": 3,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/font-size",
+              "total": 20,
+              "pass": 3,
+              "fail": 17,
+              "skip": 0,
+              "pass_rate": 0.15
+            },
+            {
+              "id": "text/font-size-adjust",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/font-stretch",
+              "total": 3,
+              "pass": 0,
+              "fail": 3,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/font-style",
+              "total": 3,
+              "pass": 0,
+              "fail": 3,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/font-variant",
+              "total": 2,
+              "pass": 0,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/font-weight",
+              "total": 12,
+              "pass": 0,
+              "fail": 12,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/glyph-orientation-horizontal",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/glyph-orientation-vertical",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/kerning",
+              "total": 2,
+              "pass": 0,
+              "fail": 2,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/lengthAdjust",
+              "total": 4,
+              "pass": 0,
+              "fail": 4,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/letter-spacing",
+              "total": 12,
+              "pass": 1,
+              "fail": 11,
+              "skip": 0,
+              "pass_rate": 0.08333333333333333
+            },
+            {
+              "id": "text/text",
+              "total": 46,
+              "pass": 1,
+              "fail": 45,
+              "skip": 0,
+              "pass_rate": 0.021739130434782608
+            },
+            {
+              "id": "text/text-anchor",
+              "total": 13,
+              "pass": 0,
+              "fail": 13,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/text-decoration",
+              "total": 21,
+              "pass": 0,
+              "fail": 21,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/text-rendering",
+              "total": 5,
+              "pass": 0,
+              "fail": 5,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/textLength",
+              "total": 12,
+              "pass": 0,
+              "fail": 12,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/textPath",
+              "total": 44,
+              "pass": 2,
+              "fail": 42,
+              "skip": 0,
+              "pass_rate": 0.045454545454545456
+            },
+            {
+              "id": "text/tref",
+              "total": 11,
+              "pass": 2,
+              "fail": 9,
+              "skip": 0,
+              "pass_rate": 0.18181818181818182
+            },
+            {
+              "id": "text/tspan",
+              "total": 31,
+              "pass": 1,
+              "fail": 30,
+              "skip": 0,
+              "pass_rate": 0.03225806451612903
+            },
+            {
+              "id": "text/unicode-bidi",
+              "total": 1,
+              "pass": 0,
+              "fail": 1,
+              "skip": 0,
+              "pass_rate": 0.0
+            },
+            {
+              "id": "text/word-spacing",
+              "total": 7,
+              "pass": 1,
+              "fail": 6,
+              "skip": 0,
+              "pass_rate": 0.14285714285714285
+            },
+            {
+              "id": "text/writing-mode",
+              "total": 23,
+              "pass": 1,
+              "fail": 22,
+              "skip": 0,
+              "pass_rate": 0.043478260869565216
+            }
+          ]
+        }
+      ],
+      "oracle": "Upstream PNG",
       "index": "CORPORA.md",
       "revision": "d8e064337faf01bc5a9579187a56dbdbe3eacc72"
     }
