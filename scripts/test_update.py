@@ -210,11 +210,31 @@ class UpdateTest(unittest.TestCase):
         self.assertIsNone(update.counts([{"status": "SKIP"}])["pass_rate"])
         self.assertEqual(update.counts([{"status": s} for s in ("PASS", "FAIL", "SKIP")])["pass_rate"], .5)
 
+    def test_development_assessment(self):
+        key = "suite/test.svg"
+        review = {"cause": "Unsupported feature", "note": "No offset node."}
+        plan = {"scope": "Existing engine", "action": "Translate the input paint.",
+                "impact": "Medium", "effort": "Low", "relevance": "High"}
+        saved = analysis.apply_reviews({key}, {}, {key: dict(review, plan=plan)}, "abc")
+        self.assertEqual(saved[key]["plan"], plan)
+        for bad in (None, {}, dict(plan, scope="Unsupported feature"), dict(plan, action=" "),
+                    dict(plan, impact=10), dict(plan, effort=""), dict(plan, relevance="Unknown")):
+            with self.subTest(plan=bad), self.assertRaises(ValueError):
+                analysis.apply_reviews({key}, saved, {key: dict(review, plan=bad)}, "def")
+        with self.assertRaisesRegex(ValueError, "existing plan"):
+            analysis.apply_reviews({key}, saved, {key: review}, "def")
+        replacement = dict(review, plan=dict(plan, scope="Needs investigation"))
+        updated = analysis.apply_reviews({key}, saved, {key: replacement}, "def")
+        self.assertEqual(updated[key]["plan"]["scope"], "Needs investigation")
+        self.assertEqual(saved[key]["revision"], "abc")
+
     def test_review_lifecycle(self):
         suite = update.CONFIG["suites"][0]
         sid = suite["id"]
         key = sid + "/x.svg"
-        review = {"cause": "SVG Loader", "note": "Check the linked paint."}
+        review = {"cause": "SVG Loader", "note": "Check the linked paint.",
+                  "plan": {"scope": "Existing engine", "action": "Resolve the paint before filling.",
+                           "impact": "High", "effort": "Medium", "relevance": "High"}}
         saved = analysis.apply_reviews({key}, {}, {key: review}, "abc")
         for batch in ({"unknown": review}, {key: dict(review, cause="typo")}, {key: dict(review, note=" ")}):
             with self.assertRaises(ValueError):

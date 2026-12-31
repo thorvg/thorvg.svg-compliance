@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ThorVG SVG conformance, advisory, and diagnostic results">
   <title>ThorVG SVG compatibility report</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <header class="hero">
     <div class="eyebrow">ThorVG &nbsp; / &nbsp; Renderer QA</div>
     <h1>SVG compatibility</h1>
     <p id="baseline">Loading baseline…</p>
-    <nav aria-label="Report"><a href="#coverage">Feature coverage</a><a href="#results-section">Test results</a><a href="data/results.csv" download>CSV ↓</a><a href="https://github.com/thorvg/thorvg.svg-compliance/blob/main/CORPORA.md">Methodology ↗</a></nav>
+    <nav aria-label="Report"><a href="#coverage">Feature coverage</a><a href="#priorities">Development priorities</a><a href="#results-section">Test results</a><a href="data/results.csv" download>CSV ↓</a><a href="https://github.com/thorvg/thorvg.svg-compliance/blob/main/CORPORA.md">Methodology ↗</a></nav>
   </header>
 
   <main>
@@ -34,6 +34,21 @@
       </div>
       <p>Expand a category to see individual features. Select a count to inspect those tests. Pass rate excludes skipped tests.</p>
     </section>
+    <section id="priorities" aria-labelledby="priority-title">
+      <h2 id="priority-title">Development priorities</h2>
+      <p>Across all test sets. Select a group to inspect the failures behind each estimate.</p>
+      <div id="scopes" role="group" aria-label="Development scope"></div>
+      <p id="scope-description"></p>
+      <ol id="ranking" aria-live="polite"></ol>
+      <button id="expand-ranking" type="button" aria-controls="ranking" hidden>Show all</button>
+      <details class="method">
+        <summary>How priorities are estimated</summary>
+        <p>These are preliminary AI assessments. P1 is highest. Each failure scores practical relevance + compatibility impact + frequency − implementation effort. Low, medium and high are 1, 2 and 3 points. Frequency counts current failures for the same feature and scope across all sets (1–2, 3–7 or 8+). Scores of 6 or more are P1, 4–5 are P2 and 3 or less are P3.</p>
+        <p>A feature can span several scopes or priorities. Each case appears once. The list groups cases by feature and priority, with larger groups first within each priority. Test volume depends on corpus composition. Practical relevance is estimated separately.</p>
+        <p>Probe results describe temporary variants tested with the same reference and thresholds. The original failure remains in the report.</p>
+      </details>
+    </section>
+
     <section id="results-section" aria-labelledby="result-title">
       <div class="section-heading">
         <div><h2 id="result-title">Test results</h2><p id="match-count"></p></div>
@@ -48,6 +63,8 @@
         <label>Element<select id="element-filter"><option value="">All elements</option></select></label>
         <label>Issue<select id="issue-filter"><option value="">All issue types</option></select></label>
         <label>Likely cause<select id="cause-filter"><option value="">All causes</option></select></label>
+        <label>Development scope<select id="scope-filter"><option value="">All scopes</option></select></label>
+        <label>Priority<select id="priority-filter"><option value="">All priorities</option></select></label>
       </form>
       <div id="results" class="result-grid" aria-live="polite"></div>
       <button id="more" class="more" type="button" hidden>Show more</button>
@@ -60,7 +77,15 @@
       <p class="description"></p>
       <p class="baseline-assessment" hidden></p>
       <p class="tags"></p>
-      <div class="analysis" hidden><strong></strong><p></p><small></small></div>
+      <div class="analysis" hidden>
+        <strong></strong><p class="diagnosis"></p>
+        <div class="plan" hidden>
+          <span class="tier"></span> <b></b>
+          <p class="action"></p>
+          <small class="factors"></small>
+        </div>
+        <small class="review-date"></small>
+      </div>
       <div class="images">
         <figure><a class="reference-link"><img class="reference" loading="lazy" alt="Reference rendering"></a><figcaption>Reference</figcaption></figure>
         <figure><a class="rendered-link"><img class="rendered" loading="lazy" alt="ThorVG rendering"></a><figcaption>ThorVG</figcaption></figure>

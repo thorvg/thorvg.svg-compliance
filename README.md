@@ -73,6 +73,32 @@ Elements are searchable secondary tags and never contribute extra counts.
 The per-suite category and feature rows in `data/summary.json` store pass rates
 as fractions, with null when there are no evaluated cases.
 
+### Development priorities
+
+[Development priorities](https://thorvg.github.io/thorvg.svg-compliance/#priorities)
+groups current failures by the estimated implementation work. **Existing engine**
+and **Engine extension** list features that likely reuse existing operations or
+require new capabilities, respectively. **Test or reference** and **Needs
+investigation** separate fixture issues and unresolved cases. Select a group
+to see the cause, recommended action and rating factors on each case.
+
+The assessment uses the [ThorVG API](https://github.com/thorvg/thorvg/blob/75f0860b9299a958b0e85821d0461593f7f37496/inc/thorvg.h),
+SVG builder and text implementation from the tested revision. In 24 selected
+cases we rendered a temporary variant using existing operations and compared
+it to the same reference under the original thresholds. The probe results
+refer only to those variants. All classifications remain preliminary.
+
+Priority is recalculated in the browser from the active failures across sets.
+Each case contributes once to its primary feature and development scope.
+The score is relevance + compatibility impact + frequency − implementation
+effort. Low, Medium and High score 1, 2 and 3. Frequency scores 1 for 1–2
+failures in that feature and scope, 2 for 3–7 and 3 for 8 or more. P1 starts
+at 6 points, P2 at 4 and P3 covers lower scores. The filters do not affect
+these scores. Relevance is estimated from expected use in real SVGs. Impact
+considers affected content, image differences, missing output and consequences
+for supported scripts. Effort includes both implementation and validation.
+These rankings guide investigation and do not change conformance scores.
+
 ### Review failures
 
 The initial review for ThorVG `75f0860b9299` is a first-pass diagnosis.
@@ -97,9 +123,10 @@ python3 scripts/analysis.py --apply .cache/reviews.json
 git diff -- data/analysis.json
 ```
 
-The listing excludes reviewed
-failures. To correct an existing record, supply its full key and replacement
-cause and note in the same batch format. The importer accepts only current
+The listing includes failures without a plan, including older cause-only
+reviews. To correct a record, supply its full key, cause, note and plan using
+the [review prompt](scripts/analysis-prompt.md). An existing plan must be
+included or replaced. The importer accepts only current
 failures, stamps the date and renderer revision, and validates the entire batch
 before replacing the file. Publish the updated `data/analysis.json` with the
 report. No rerender is needed for a review alone.
